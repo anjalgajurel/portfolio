@@ -1,0 +1,55 @@
+---
+title: GoodDog
+slug: gooddog
+summary: Browser games played with a points balance, with admin and player accounts and game results worked out on the server.
+seoDescription: A FastAPI and PostgreSQL app with admin and player accounts, a points balance and server-resolved browser games.
+year: 2026
+disciplines: [code, design]
+role: Solo developer
+timeline: January to May 2026
+stack: [Python, FastAPI, SQLModel, PostgreSQL, JavaScript, Tailwind CSS, DaisyUI]
+cover:
+  src: /media/gooddog/cover.webp
+  alt: Typographic cover with the name GoodDog and the label points-based browser games
+  width: 1600
+  height: 900
+metrics:
+  - label: Games with their own server logic
+    value: "8"
+featured: true
+order: 4
+---
+
+## The brief
+
+GoodDog is a small game platform that runs in the browser. It has two kinds of account. Admins create accounts and move points between them. Players sign in, choose a game from a lobby and play from their points balance.
+
+It started as a proof of concept for managing accounts with roles and a balance, then grew into a set of games: blackjack, roulette, craps, baccarat, slots, keno, mines and plinko. Each game has its own page written in plain JavaScript and a matching module on the server.
+
+The interesting constraint is trust. A balance only means something if the browser cannot decide what happened, so the page asks for an action and the server works out the result, updates the balance and records a transaction. I built it on my own with FastAPI and PostgreSQL. The cover and diagrams here are typographic, not screenshots of the games.
+
+<Chapter title="The server decides" align="full">
+A bet goes up, a result comes back. Request models check the action and the amount before any game logic runs. In blackjack the dealer's hidden card stays on the server while the hand is in play, so there is nothing to read in the browser.
+
+<MediaFrame src="/media/gooddog/rounds.webp" alt="Diagram of a round: request, resolve on the server, record the transaction, render the result" width={1600} height={900} />
+</Chapter>
+
+<Chapter title="Accounts and history" align="offset">
+Admins work from a dashboard and players from the lobby and the games. The games write to a shared transaction history, which gives one place to check a balance against.
+
+<Figure src="/media/gooddog/accounts.webp" alt="Diagram of the two account roles, admin and player" width={1600} height={900} />
+
+<AnnotationList items={["Game endpoints are rate limited", "Unfinished rounds can live in Redis, with an in-memory fallback for local work"]} />
+</Chapter>
+
+## Process
+
+I added games one at a time, each as a server module, a page and a stylesheet, and went back to unify shared pieces such as the toast messages and the lobby cards. Later work added the transaction history and tightened authentication and configuration.
+
+A blackjack request is limited to a short list of actions:
+
+<CodeBlock code={'allowed = {"deal", "hit", "stand", "double", "split"}'} lang="python" />
+
+## Reflection
+
+<AnnotationList items={["The repository has no automated tests. Payout and balance rules are exactly the code that should have them.", "Game rules and request handling sit together in each module. I would separate the rules so they can be tested without a web server.", "The in-memory fallback for unfinished rounds only suits one server process. I would require the shared store outside local development."]} />
