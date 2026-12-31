@@ -1,0 +1,65 @@
+---
+title: Staywell
+slug: staywell
+summary: A short-term rental marketplace prototype with guest, host and admin flows, running end to end with Stripe in test mode.
+seoDescription: A prototype short-term rental marketplace built with React, FastAPI and PostGIS, with payments in Stripe test mode.
+year: 2026
+disciplines: [design, code]
+role: Product owner and developer, built with AI coding agents
+timeline: November 2026
+stack: [React, TypeScript, Tailwind CSS, Python, FastAPI, PostgreSQL, PostGIS, Stripe (test mode), Docker]
+cover:
+  src: /media/staywell/cover.webp
+  alt: Staywell design prototype home screen with a search bar over an illustrated beach house and a row of places to stay
+  width: 1600
+  height: 900
+metrics:
+  - label: Backend tests passing at acceptance
+    value: "1,037"
+  - label: Frontend tests passing at acceptance
+    value: "269"
+  - label: Backend line coverage
+    value: 94%
+featured: true
+order: 2
+---
+
+## The brief
+
+Staywell is a prototype of a two-sided rental marketplace, made to be shown, not launched. Owners list and manage properties. Guests search, book, pay, message the owner and leave a review. Admins approve listings, moderate and adjust platform settings.
+
+The goal was that every workflow in the first version would work end to end, with no mocked screens and no real money. Payments use a built-in fake provider by default, or Stripe in test mode.
+
+I ran it in phases: requirements, system design, interface design, implementation and testing, each written down and approved. AI coding agents did much of the building against a shared contract that said who owned which module. It is a private project, so this page shows the design prototype and describes the decisions, not the code.
+
+<Chapter title="Design before code" align="full">
+I compared brand directions and picked one called Tidewater: calm, trustworthy, a little like a holiday. The layout follows patterns people already know from large rental sites, with its own colors, type and mark. A clickable prototype covered guest, host and admin screens before the app was built.
+
+<MediaFrame src="/media/staywell/search.webp" alt="Prototype search results with property type tabs and cards showing nightly and total prices for illustrated homes" width={1600} height={900} caption="Design prototype with demo data" />
+</Chapter>
+
+<Chapter title="Booking is the hard part" align="offset">
+Two guests can want the same nights, a payment can arrive late, and the same notification can be delivered more than once. A booking first takes a hold on the dates, and tests run those cases on purpose, including simultaneous holds where exactly one must win.
+
+<Figure src="/media/staywell/booking.webp" alt="Diagram of the booking flow: quote, hold, confirm and snapshot" width={1600} height={900} />
+
+<AnnotationList items={["The server calculates the price breakdown", "Later price or policy edits leave existing bookings alone", "Reviews are double-blind"]} />
+</Chapter>
+
+<Chapter title="The host's side" align="wide">
+Hosting opens on a Today view: who arrives, who leaves, what needs attention and what is coming up. It answers those questions before offering any settings.
+
+<MediaFrame src="/media/staywell/host.webp" alt="Prototype host dashboard with check-ins, a scheduled payout, listings needing attention and upcoming reservations" width={1600} height={900} caption="Design prototype with demo data" />
+</Chapter>
+
+## Process
+
+The requirements list scenarios that had to pass as automated tests, and the test report traces each one to its evidence. End-to-end tests run at desktop and phone sizes, and screenshots of key screens were reviewed against the prototype.
+
+The design system keeps color and type as tokens with semantic names, so light and dark themes are a token change.
+
+<Figure src="/media/staywell/listing.webp" alt="Prototype listing page with a photo mosaic of an illustrated loft and a booking panel" width={1600} height={900} caption="Listing page in the design prototype" />
+
+## Reflection
+
+<AnnotationList items={["Accessibility relies on component-level practice. I would add an automated audit from the first screen instead of leaving it in the backlog.", "Only search has a measured response time. I would set up timing for the other endpoints early.", "Paying through Stripe's hosted page is still a manual check. I would script as much of that path as the test environment allows."]} />

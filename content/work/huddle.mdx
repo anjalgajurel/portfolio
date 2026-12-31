@@ -1,0 +1,69 @@
+---
+title: Huddle
+slug: huddle
+summary: A live, mobile-first app where people post and message, and organizations answer their customers from one shared inbox.
+seoDescription: Huddle is a mobile-first social and customer messaging app built with Go, PostgreSQL and React, live at activehuddle.com.
+year: 2026
+disciplines: [design, code]
+role: Product, design and engineering, built with AI coding agents
+timeline: December 2026
+stack: [Go, PostgreSQL, React, TypeScript, Vite, Tailwind CSS]
+liveUrl: https://activehuddle.com
+cover:
+  src: /media/huddle/cover.webp
+  alt: Huddle log in page with the wordmark, a one-line description and a username, password and Google sign-in form
+  width: 1600
+  height: 900
+metrics:
+  - label: First-load JS, gzip, down from 202 kB
+    value: 100 kB
+featured: true
+order: 1
+---
+
+## The brief
+
+Huddle is a social app and a customer inbox in one. Anyone can have a profile, a feed, follows, direct and group messages and notifications. Organizations get the same, plus a workspace where members with the right access answer customers as the organization's page.
+
+The rule that settles arguments is messaging first: replying to someone who wrote to a page has to be fast and obvious, and when in doubt I cut or hide before adding interface. Every decision starts from a 390px phone, and the desktop layout is the phone layout with more room.
+
+I wrote the specification, set the direction and built it with AI coding agents working in parallel branches. It runs at activehuddle.com as a web app you can install, with light and dark themes and a chat widget that organizations can put on their own websites.
+
+<Chapter title="One app for two audiences" align="wide">
+A customer should not have to learn a support tool. They message or follow a page from the same app they use for everything else, while the people behind the page see an inbox split into Open and Resolved.
+
+I removed a top-bar organization switcher during the build. A hidden "current organization" made unread badges ambiguous and cost space on a phone, so each organization became a visible destination instead.
+
+<Figure src="/media/huddle/audiences.webp" alt="Diagram of Huddle's two audiences, public people and organization members, and the page that customers talk to" width={1600} height={900} caption="Product model, drawn for this case study" />
+</Chapter>
+
+<Chapter title="A page is a front door" align="full">
+Public pages work signed out. An organization's page can carry a request form, so a small business can point people at one link. The example here is the page behind Doody Duty, another project in this list.
+
+<MediaFrame src="/media/huddle/page.webp" alt="A signed-out Huddle business page for Doody Duty with its banner, description and a request service form" width={1600} height={900} caption="A public organization page with a request form" />
+</Chapter>
+
+<Chapter title="Boundaries in the database" align="offset">
+The backend is a Go modular monolith on PostgreSQL. Tenant tables have forced row-level security and the app connects as a restricted role, so keeping one organization's data away from another does not depend on every query being right. Tests also check import rules between modules and walk every route, so an undeclared route fails the build.
+
+<Figure src="/media/huddle/architecture.webp" alt="Diagram of the browser app, Go API, Go worker and PostgreSQL database" width={1600} height={900} />
+
+<AnnotationList items={["Routes check named permissions, never role names", "User content is rendered as text", "Migrations only move forward"]} />
+</Chapter>
+
+## Process
+
+I worked from a written specification and short decision records, with small issues that each had a "done when" list. One record covers staff-only system messages in a customer conversation. Giving them their own negative sequence keeps customer unread counts and reconnect logic untouched, and the database enforces the rule:
+
+<CodeBlock code={"CHECK (seq <> 0 AND ((message_type = 'STAFF') = (seq < 0)))"} lang="sql" />
+
+On the front end, a bundle budget fails the check when the first download grows. Moving the signed-in shell, toasts and other code out of the entry halved first-load JavaScript.
+
+<TwoUp>
+<Figure src="/media/huddle/phone-login.webp" alt="Huddle log in screen on a phone" width={780} height={1688} />
+<Figure src="/media/huddle/phone-page.webp" alt="Public Huddle business page with a request form on a phone" width={780} height={1688} />
+</TwoUp>
+
+## Reflection
+
+<AnnotationList items={["Removing the organization switcher was right, but phones still need a quicker way to move between several organizations than the account menu.", "Uploads are stored as the client sends them. Server-side resizing and thumbnails are designed but deferred, and I would plan for them earlier.", "Conversation assignment and the team pickers are built but now hidden in the app. I would test the simplest inbox with real teams before building around it."]} />

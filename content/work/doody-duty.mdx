@@ -1,0 +1,60 @@
+---
+title: Doody Duty
+slug: doody-duty
+summary: A static landing page for a dog poop cleanup service, with prices up front, one request form and no JavaScript.
+seoDescription: A small, script-free landing page for a residential pet waste removal service, hosted on Cloudflare Pages.
+year: 2026
+disciplines: [design, code]
+role: Design, copy and front end, with AI assistance
+stack: [HTML, CSS, Cloudflare Pages]
+liveUrl: https://doody-duty.pages.dev
+cover:
+  src: /media/doody-duty/cover.webp
+  alt: Doody Duty landing page with the headline "Dog poop cleanup for your yard", two buttons and a cartoon dog banner
+  width: 1600
+  height: 900
+metrics:
+  - label: Scripts the page has to run
+    value: "0"
+featured: true
+order: 3
+---
+
+## The brief
+
+Doody Duty is a service that cleans up dog poop in home yards. The landing page has one job: give a person everything they need to decide, then send them to a request form.
+
+That meant plain, literal wording, starting prices on the page, what a visit includes and answers to common questions. It also meant leaving things out. The specification lists claims the page must not make, such as being insured, having reviews or offering guarantees.
+
+Technically it is deliberately small: static HTML and CSS, a self-hosted font, no JavaScript, no analytics and no third-party requests. The one link that leaves the site goes to the request form, which lives on a Huddle business page. The visual style is rounded and soft, in grass green, dirt brown and cream.
+
+<Chapter title="Say the price" align="full">
+The first screen names the service in ordinary words and gives the weekly starting price. Further down, three cards compare weekly, every other week and first or one-time cleanups, each with its own button, and the section says the final quote is confirmed before anything starts.
+
+<MediaFrame src="/media/doody-duty/pricing.webp" alt="Three price cards for weekly, every other week and one-time yard cleanups" width={1600} height={900} />
+</Chapter>
+
+<Chapter title="Three steps to a clean yard" align="offset">
+"How it works" is three numbered steps: send a request, get a quote, get the yard cleaned. On phones a quote button stays at the bottom of the screen, so the next step is always within reach.
+
+<TwoUp>
+<Figure src="/media/doody-duty/phone-top.webp" alt="The landing page on a phone with a fixed quote button at the bottom" width={780} height={1688} />
+<Figure src="/media/doody-duty/phone-pricing.webp" alt="The weekly price card on a phone" width={780} height={1688} />
+</TwoUp>
+</Chapter>
+
+## Process
+
+I tried several layout directions, including one that combined them. A script checks the site before every deploy: broken links and anchors, outside URLs other than the request form, inline styles and scripts, and missing metadata.
+
+The content security policy the page is served with says the same thing as the script:
+
+<CodeBlock code={"default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'"} lang="http" />
+
+Alongside the page I prepared a door hanger, a QR code, social posts and a simple tracker for testing whether people want the service.
+
+<Figure src="/media/doody-duty/how.webp" alt="The how it works section with three numbered steps and the start of the included services" width={1600} height={900} />
+
+## Reflection
+
+<AnnotationList items={["Some descriptions of a visit came from what scooping services commonly offer. I would confirm each against real visits before writing it.", "With no analytics, interest is tracked by hand. I would decide up front how to tell which flyer or post brought a request.", "The page does not publish a service area, so people have to ask. Naming the neighborhoods covered would save both sides a step."]} />
